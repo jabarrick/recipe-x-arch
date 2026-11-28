@@ -1,122 +1,135 @@
 #!/usr/bin/env python3
-"""Preregistered analysis for the independent test (OSF 8st47, Amendment 3, V1.1). Frozen before download.
+"""Preregistered analysis for the independent test (OSF 8st47, Amendment 4). Frozen before download.
 
-Input: <res>/IND_long.csv from train/independent_dreyer.py.
-Unit: per-subject seed-averaged float32 balanced accuracy. Cluster: test fold (10 clusters).
+Input: <res>/split0/IND_long.csv, <res>/split1/IND_long.csv, <res>/split2/IND_long.csv
+(train/independent_dreyer.py, split seeds 0-2, training seed = split seed).
+Unit: per-subject float32 balanced accuracy within a split. Cluster: test fold within a split (10 clusters).
 
-Primary hypothesis (one test, alpha = 0.05):
-  HA  crop effect on the gap   d_A = (EEGNet - CSOANet-v2)[R1nc] - (EEGNet - CSOANet-v2)[R1]      predicted > 0
-  Test: mean of d_A with a cluster-robust (CR1) t statistic; p from a wild cluster bootstrap with the null
-  imposed (Webb six-point weights, 9,999 draws, seed 20261126), two-sided.
-  Supported: p < 0.05 and mean > 0. Contradicted: p < 0.05 and mean < 0. Otherwise inconclusive; if the
-  90 % bootstrap-t CI lies within (-2, 2) the effect is reported as smaller than the SESOI.
+Combination over splits (conservative): for a per-subject contrast d, each split s gives the mean m_s and its
+cluster-robust (CR1) standard error se_s over its 10 folds. The estimate is m = mean_s(m_s); its standard error is
+SE = mean_s(se_s), which is never smaller than the standard error of m whatever the correlation between splits.
+Inference uses t with 9 degrees of freedom.
 
-Secondary (pre-specified, reported, no decision), on the corrected design {R1nc, R2, R4} x
-{EEGNet, ShallowConvNet-MN, MI-BMInet, CSOANet-v2}:
-  S1  recipe main effect and recipe x architecture interaction: likelihood-ratio tests with crossed random
-      effects for subject and training run (fold x architecture x recipe), ML, best converged fit over four
-      optimisers; percentage and empirical-logit scales. Expectation from F1: neither significant.
-  S2  pairwise categories as registered for H3 (Bonferroni over 6 pairs x 3 recipes, SESOI 2 points) and the
-      number of definitive category changes. Expectation from F1: none.
-  S3  R1nc - R1 per architecture; HA on the empirical-logit scale; number of flagged runs.
+Primary hypotheses (Holm over HA, HB, HC; alpha = 0.05; two-sided p; direction as predicted):
+  HA  crop narrows EEGNet's lead over CSOANet-v2:
+      d_A = (EEGNet - CSOANet-v2)[R1nc] - (EEGNet - CSOANet-v2)[R1]                              predicted > 0
+  HB  the rest of R1's augmentation disadvantages ShallowConvNet-MN:
+      d_B = (ShallowConvNet-MN[R1nc] - ShallowConvNet-MN[R4]) - mean over the other three (a[R1nc] - a[R4])   predicted < 0
+  HC  R3 disadvantages CSOANet-v2:
+      d_C = (CSOANet-v2[R3] - CSOANet-v2[R4]) - mean over the other three (a[R3] - a[R4])        predicted < 0
+  Supported: Holm-adjusted p < 0.05 with the predicted sign. Contradicted: Holm-adjusted p < 0.05 with the
+  opposite sign. Otherwise inconclusive.
+
+Neutrality (pre-specified equivalence analysis, reported, no single decision):
+  HN  the nine 2 x 2 contrasts among architectures {EEGNet, MI-BMInet, CSOANet-v2} and recipes {R1nc, R2, R4}:
+      d = (p - q)[s] - (p - q)[r]. Each is equivalent if its 90 % interval (t9, conservative SE) lies within
+      (-2, 2) (TOST at alpha = 0.05 against the 2-point SESOI); it is a difference if its 95 % interval excludes 0.
+      Reported: every estimate with its intervals, and the number equivalent, different, and neither.
+Secondary (reported): pairwise categories of the corrected design {R1nc, R2, R3, R4} by the registered H3 rule,
+with t9 cluster intervals per split; R1nc - R1 and R3 - R4 per architecture; all on the empirical-logit scale too;
+flagged runs under the training-failure rule of Amendment 1.
 Usage: python -m analysis.independent_analysis --res results/independent --out docs/independent
 """
 from __future__ import annotations
-import argparse, json, os, warnings
+import argparse, itertools, json, os
 import numpy as np, pandas as pd
 from scipy import stats
-import statsmodels.formula.api as smf
-from . import h3_classify as H3
 
-warnings.filterwarnings("ignore")
-WEBB = np.array([-np.sqrt(1.5), -1, -np.sqrt(.5), np.sqrt(.5), 1, np.sqrt(1.5)])
-B = 9999
 ARCHS = ["EEGNet", "ShallowConvNet-MN", "MI-BMInet", "CSOANet-v2"]
-CORR = ["R1nc", "R2", "R4"]
+SPLITS = (0, 1, 2)
+SESOI = 2.0
 
 
 def cr1(x, cl):
+    ok = ~np.isnan(x); x, cl = x[ok], cl[ok]
     m = x.mean(); u = x - m; G = len(np.unique(cl)); n = len(x)
     s = np.array([u[cl == c].sum() for c in np.unique(cl)])
-    se = np.sqrt(G / (G - 1) * (s ** 2).sum()) / n
-    return m, se
+    return float(m), float(np.sqrt(G / (G - 1) * (s ** 2).sum()) / n), int(G)
 
 
-def test(x, cl, rng):
-    ok = ~np.isnan(x); x, cl = x[ok], cl[ok]
-    idx = np.searchsorted(np.unique(cl), cl); G = idx.max() + 1
-    m, se = cr1(x, cl); t = m / se
-    tb = np.array([(lambda xb: cr1(xb, cl)[0] / cr1(xb, cl)[1])(rng.choice(WEBB, G)[idx] * x) for _ in range(B)])
-    p = float((np.abs(tb) >= abs(t)).mean())
-    u = x - m
-    tu = np.array([(lambda xb: (cr1(xb, cl)[0] - m) / cr1(xb, cl)[1])(m + rng.choice(WEBB, G)[idx] * u) for _ in range(B)])
-    ci = lambda a: (m - np.quantile(tu, 1 - a / 2) * se, m - np.quantile(tu, a / 2) * se)
-    (l95, h95), (l90, h90) = ci(.05), ci(.10)
-    return dict(mean=float(m), se=float(se), t=float(t), p=p, ci95=[float(l95), float(h95)], ci90=[float(l90), float(h90)],
-                n_subjects=int(len(x)), n_clusters=int(G))
+def combine(per_split):
+    """per_split: list of (mean, se, G). Conservative combination; t on G-1 df."""
+    m = float(np.mean([p[0] for p in per_split])); se = float(np.mean([p[1] for p in per_split]))
+    df = min(p[2] for p in per_split) - 1; t = m / se; p = float(2 * stats.t.sf(abs(t), df))
+    ci = lambda lev: [m - stats.t.ppf(1 - (1 - lev) / 2, df) * se, m + stats.t.ppf(1 - (1 - lev) / 2, df) * se]
+    return dict(mean=m, se=se, df=df, t=t, p=p, ci95=ci(.95), ci90=ci(.90),
+                per_split=[dict(mean=a, se=b, clusters=c) for a, b, c in per_split])
 
 
-def fit_best(formula, d):
-    d = d.reset_index(drop=True).copy(); d["one"] = 1; best = None
-    for meth in (["bfgs"], ["nm", "lbfgs"], ["powell"], ["lbfgs"]):
-        try:
-            r = smf.mixedlm(formula, d, groups=d["one"], vc_formula={"s": "0 + C(subject)", "r": "0 + C(run)"},
-                            re_formula="0").fit(reml=False, method=meth, maxiter=5000)
-        except Exception:
-            continue
-        if r.converged and (best is None or r.llf > best.llf):
-            best = r
-    return best
+def load(res, scale):
+    W = {}
+    for s in SPLITS:
+        d = pd.read_csv(f"{res}/split{s}/IND_long.csv")
+        d["k"] = d.bacc_f32 / 100 * d.n_trials
+        a = d.groupby(["subject", "fold", "architecture", "recipe"]).agg(y=("bacc_f32", "mean"), k=("k", "mean"),
+                                                                         n=("n_trials", "first")).reset_index()
+        a["yl"] = np.log((a.k + .5) / (a.n - a.k + .5))
+        w = a.pivot_table(index="subject", columns=["architecture", "recipe"], values=scale)
+        cl = a.drop_duplicates("subject").set_index("subject").fold.reindex(w.index).to_numpy()
+        W[s] = (w, cl)
+    return W
 
 
-def omnibus(d, yvar):
-    d = d.copy(); d["yv"] = d[yvar]; k = d.recipe.nunique()
-    full = fit_best("yv ~ C(architecture, Sum) * C(recipe, Sum)", d)
-    noi = fit_best("yv ~ C(architecture, Sum) + C(recipe, Sum)", d)
-    nor = fit_best("yv ~ C(architecture, Sum)", d)
-    if None in (full, noi, nor):
-        return dict(error="no converged fit")
-    L = lambda a, b, df: dict(chi2=float(2 * (a.llf - b.llf)), df=df, p=float(stats.chi2.sf(max(2 * (a.llf - b.llf), 0), df)))
-    return dict(recipe=L(noi, nor, k - 1), interaction=L(full, noi, 3 * (k - 1)))
+def contrast(W, fn):
+    return combine([cr1(fn(w).to_numpy().astype(float), cl) for w, cl in W.values()])
+
+
+def others(a):
+    return [x for x in ARCHS if x != a]
+
+
+def holm(ps):
+    keys = sorted(ps, key=ps.get); out = {}; run = 0.0
+    for i, k in enumerate(keys):
+        run = max(run, min(1.0, ps[k] * (len(keys) - i))); out[k] = run
+    return out
 
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--res", required=True); ap.add_argument("--out", required=True)
-    ap.add_argument("--unit", default="IND"); o = ap.parse_args(); os.makedirs(o.out, exist_ok=True)
-    rng = np.random.default_rng(20261126)
-    d = pd.read_csv(f"{o.res}/{o.unit}_long.csv")
-    d["k"] = d.bacc_f32 / 100 * d.n_trials
-    a = d.groupby(["subject", "fold", "architecture", "recipe"]).agg(y=("bacc_f32", "mean"), k=("k", "mean"),
-                                                                     n=("n_trials", "first")).reset_index()
-    a["yl"] = np.log((a.k + .5) / (a.n - a.k + .5))
-    V = {"flagged_runs": int(d.groupby(["architecture", "recipe", "fold", "seed"]).training_failure.max().sum())}
+    o = ap.parse_args(); os.makedirs(o.out, exist_ok=True)
+    V = {"flagged_runs": {}}
+    for s in SPLITS:
+        d = pd.read_csv(f"{o.res}/split{s}/IND_long.csv")
+        V["flagged_runs"][f"split{s}"] = int(d.groupby(["architecture", "recipe", "fold", "seed"]).training_failure.max().sum())
     for scale in ("y", "yl"):
-        w = a.pivot_table(index="subject", columns=["architecture", "recipe"], values=scale)
-        cl = a.drop_duplicates("subject").set_index("subject").fold.reindex(w.index).to_numpy()
-        gap = lambda p, q, r: w[(p, r)] - w[(q, r)]
-        C = {"HA": (gap("EEGNet", "CSOANet-v2", "R1nc") - gap("EEGNet", "CSOANet-v2", "R1")).to_numpy()}
-        for arch in ARCHS:
-            C[f"R1nc-R1 {arch}"] = (w[(arch, "R1nc")] - w[(arch, "R1")]).to_numpy()
-        V[scale] = {k: test(v, cl, rng) for k, v in C.items()}
-    r = V["y"]["HA"]
-    if r["p"] < .05 and r["mean"] > 0: dec = "supported"
-    elif r["p"] < .05 and r["mean"] < 0: dec = "contradicted"
-    elif -2 < r["ci90"][0] and r["ci90"][1] < 2: dec = "inconclusive; effect smaller than the 2-point SESOI"
-    else: dec = "inconclusive"
-    V["decision"] = {"HA": dec}
-    # secondary: corrected design {R1nc, R2, R4}
-    c = a[a.recipe.isin(CORR) & a.architecture.isin(ARCHS)].copy()
-    c["run"] = c.fold.astype(str) + ":" + c.architecture + ":" + c.recipe
-    V["S1_omnibus"] = {"percentage": omnibus(c, "y"), "logit": omnibus(c, "yl")}
-    w = c.pivot_table(index="subject", columns=["architecture", "recipe"], values="y")
-    # positional: H3 labels index 1 as "ShallowConvNet"; here it is ShallowConvNet-MN
-    cube = np.array([[w[(ar, r)].to_numpy() for r in CORR] for ar in ARCHS]).transpose(2, 0, 1)
-    h3 = H3.run(cube, recipes=CORR)
-    V["S2_categories"] = {k: h3[k] for k in ("outcome", "n_definitive", "n_intervals", "sign_reversals",
-                                             "equiv_better_changes", "inconclusive_definitive_changes")}
-    V["S2_categories"]["matrix"] = h3["category_matrix"].to_dict()
-    json.dump(V, open(f"{o.out}/independent_results.json", "w"), indent=2, default=str)
-    print(json.dumps({"HA": V["decision"]["HA"], "S1": V["S1_omnibus"], "S2": V["S2_categories"]["outcome"]}, indent=1, default=str))
+        W = load(o.res, scale); R = {}
+        gap = lambda p, q, r: (lambda w: w[(p, r)] - w[(q, r)])
+        R["HA"] = contrast(W, lambda w: gap("EEGNet", "CSOANet-v2", "R1nc")(w) - gap("EEGNet", "CSOANet-v2", "R1")(w))
+        R["HB"] = contrast(W, lambda w: (w[("ShallowConvNet-MN", "R1nc")] - w[("ShallowConvNet-MN", "R4")])
+                           - sum(w[(a, "R1nc")] - w[(a, "R4")] for a in others("ShallowConvNet-MN")) / 3)
+        R["HC"] = contrast(W, lambda w: (w[("CSOANet-v2", "R3")] - w[("CSOANet-v2", "R4")])
+                           - sum(w[(a, "R3")] - w[(a, "R4")] for a in others("CSOANet-v2")) / 3)
+        for p, q in itertools.combinations(["EEGNet", "MI-BMInet", "CSOANet-v2"], 2):
+            for r, s_ in itertools.combinations(["R1nc", "R2", "R4"], 2):
+                R[f"HN {p} - {q}: {s_} minus {r}"] = contrast(W, lambda w, p=p, q=q, r=r, s_=s_: gap(p, q, s_)(w) - gap(p, q, r)(w))
+        for a in ARCHS:
+            R[f"R1nc - R1 | {a}"] = contrast(W, lambda w, a=a: w[(a, "R1nc")] - w[(a, "R1")])
+            R[f"R3 - R4 | {a}"] = contrast(W, lambda w, a=a: w[(a, "R3")] - w[(a, "R4")])
+        V["percentage" if scale == "y" else "logit"] = R
+    P = V["percentage"]
+    adj = holm({h: P[h]["p"] for h in ("HA", "HB", "HC")}); pred = {"HA": 1, "HB": -1, "HC": -1}; V["decision"] = {}
+    for h in ("HA", "HB", "HC"):
+        sgn = np.sign(P[h]["mean"])
+        dec = ("supported" if sgn == pred[h] else "contradicted") if adj[h] < .05 else "inconclusive"
+        V["decision"][h] = dict(p_holm=adj[h], decision=dec)
+    hn = {k: v for k, v in P.items() if k.startswith("HN")}
+    eq = [k for k, v in hn.items() if -SESOI < v["ci90"][0] and v["ci90"][1] < SESOI]
+    df_ = [k for k, v in hn.items() if v["ci95"][0] > 0 or v["ci95"][1] < 0]
+    V["neutrality"] = dict(n=len(hn), equivalent=len(eq), different=len(df_), neither=len(hn) - len(set(eq) | set(df_)),
+                           equivalent_contrasts=eq, different_contrasts=df_)
+    # secondary: pairwise categories per split, corrected design, t9 cluster intervals, Bonferroni over 24
+    from .h3_classify import classify_interval
+    Wy = load(o.res, "y"); lev = 1 - .05 / 24; cats = {}
+    for s, (w, cl) in Wy.items():
+        for p, q in itertools.combinations(ARCHS, 2):
+            for r in ("R1nc", "R2", "R3", "R4"):
+                m, se, G = cr1((w[(p, r)] - w[(q, r)]).to_numpy().astype(float), cl)
+                h = stats.t.ppf(1 - (1 - lev) / 2, G - 1) * se
+                cats[f"split{s} | {p} - {q} | {r}"] = classify_interval(m - h, m + h)
+    V["secondary_categories"] = cats
+    json.dump(V, open(f"{o.out}/independent_results.json", "w"), indent=2, default=float)
+    print(json.dumps({"decision": V["decision"], "neutrality": {k: V["neutrality"][k] for k in ("n", "equivalent", "different", "neither")}}, indent=1))
 
 
 if __name__ == "__main__":
