@@ -1,0 +1,486 @@
+{
+  "categories_t9": {
+    "registered": {
+      "cells": {
+        "EEGNet - ShallowConvNet|R1": {
+          "mean": 0.75,
+          "lo": -4.68,
+          "hi": 6.18,
+          "category": "I"
+        },
+        "EEGNet - ShallowConvNet|R2": {
+          "mean": 4.02,
+          "lo": 0.09,
+          "hi": 7.96,
+          "category": "A"
+        },
+        "EEGNet - ShallowConvNet|R3": {
+          "mean": 4.91,
+          "lo": 0.28,
+          "hi": 9.54,
+          "category": "A"
+        },
+        "EEGNet - ShallowConvNet|R4": {
+          "mean": 2.47,
+          "lo": -0.49,
+          "hi": 5.42,
+          "category": "I"
+        },
+        "EEGNet - MI-BMInet|R1": {
+          "mean": -2.66,
+          "lo": -6.25,
+          "hi": 0.93,
+          "category": "I"
+        },
+        "EEGNet - MI-BMInet|R2": {
+          "mean": -0.19,
+          "lo": -2.04,
+          "hi": 1.67,
+          "category": "I"
+        },
+        "EEGNet - MI-BMInet|R3": {
+          "mean": -0.34,
+          "lo": -2.37,
+          "hi": 1.69,
+          "category": "I"
+        },
+        "EEGNet - MI-BMInet|R4": {
+          "mean": 0.25,
+          "lo": -1.18,
+          "hi": 1.68,
+          "category": "E"
+        },
+        "EEGNet - CSOANet-v2|R1": {
+          "mean": 1.41,
+          "lo": -3.97,
+          "hi": 6.8,
+          "category": "I"
+        },
+        "EEGNet - CSOANet-v2|R2": {
+          "mean": 4.97,
+          "lo": 1.12,
+          "hi": 8.81,
+          "category": "A"
+        },
+        "EEGNet - CSOANet-v2|R3": {
+          "mean": 17.18,
+          "lo": 5.84,
+          "hi": 28.52,
+          "category": "A"
+        },
+        "EEGNet - CSOANet-v2|R4": {
+          "mean": 6.68,
+          "lo": 2.71,
+          "hi": 10.65,
+          "category": "A"
+        },
+        "ShallowConvNet - MI-BMInet|R1": {
+          "mean": -3.41,
+          "lo": -7.06,
+          "hi": 0.23,
+          "category": "I"
+        },
+        "ShallowConvNet - MI-BMInet|R2": {
+          "mean": -4.23,
+          "lo": -8.23,
+          "hi": -0.24,
+          "category": "B"
+        },
+        "ShallowConvNet - MI-BMInet|R3": {
+          "mean": -5.26,
+          "lo": -10.2,
+          "hi": -0.32,
+          "category": "B"
+        },
+        "ShallowConvNet - MI-BMInet|R4": {
+          "mean": -2.22,
+          "lo": -5.19,
+          "hi": 0.75,
+          "category": "I"
+        },
+        "ShallowConvNet - CSOANet-v2|R1": {
+          "mean": 0.68,
+          "lo": -2.51,
+          "hi": 3.87,
+          "category": "I"
+        },
+        "ShallowConvNet - CSOANet-v2|R2": {
+          "mean": 0.94,
+          "lo": -3.09,
+          "hi": 4.96,
+          "category": "I"
+        },
+        "ShallowConvNet - CSOANet-v2|R3": {
+          "mean": 12.29,
+          "lo": 1.52,
+          "hi": 23.05,
+          "category": "A"
+        },
+        "ShallowConvNet - CSOANet-v2|R4": {
+          "mean": 4.21,
+          "lo": -0.14,
+          "hi": 8.57,
+          "category": "I"
+        },
+        "MI-BMInet - CSOANet-v2|R1": {
+          "mean": 4.09,
+          "lo": 0.95,
+          "hi": 7.23,
+          "category": "A"
+        },
+        "MI-BMInet - CSOANet-v2|R2": {
+          "mean": 5.17,
+          "lo": 2.4,
+          "hi": 7.94,
+          "category": "A"
+        },
+        "MI-BMInet - CSOANet-v2|R3": {
+          "mean": 17.54,
+          "lo": 6.42,
+          "hi": 28.66,
+          "category": "A"
+        },
+        "MI-BMInet - CSOANet-v2|R4": {
+          "mean": 6.43,
+          "lo": 2.81,
+          "hi": 10.05,
+          "category": "A"
+        }
+      },
+      "n_definitive": 13,
+      "n_intervals": 24,
+      "definitive_changes": 0,
+      "outcome": "intermediate"
+    },
+    "corrected": {
+      "cells": {
+        "EEGNet - ShallowConvNet|R1": {
+          "mean": 2.85,
+          "lo": -1.2,
+          "hi": 6.89,
+          "category": "I"
+        },
+        "EEGNet - ShallowConvNet|R2": {
+          "mean": 0.54,
+          "lo": -3.51,
+          "hi": 4.58,
+          "category": "I"
+        },
+        "EEGNet - ShallowConvNet|R3": {
+          "mean": 0.56,
+          "lo": -2.72,
+          "hi": 3.84,
+          "category": "I"
+        },
+        "EEGNet - ShallowConvNet|R4": {
+          "mean": 1.46,
+          "lo": -1.65,
+          "hi": 4.56,
+          "category": "I"
+        },
+        "EEGNet - MI-BMInet|R1": {
+          "mean": -0.53,
+          "lo": -3.54,
+          "hi": 2.48,
+          "category": "I"
+        },
+        "EEGNet - MI-BMInet|R2": {
+          "mean": -0.19,
+          "lo": -2.04,
+          "hi": 1.67,
+          "category": "I"
+        },
+        "EEGNet - MI-BMInet|R3": {
+          "mean": -0.34,
+          "lo": -2.37,
+          "hi": 1.69,
+          "category": "I"
+        },
+        "EEGNet - MI-BMInet|R4": {
+          "mean": 0.25,
+          "lo": -1.18,
+          "hi": 1.68,
+          "category": "E"
+        },
+        "EEGNet - CSOANet-v2|R1": {
+          "mean": 6.23,
+          "lo": 1.6,
+          "hi": 10.87,
+          "category": "A"
+        },
+        "EEGNet - CSOANet-v2|R2": {
+          "mean": 4.97,
+          "lo": 1.12,
+          "hi": 8.81,
+          "category": "A"
+        },
+        "EEGNet - CSOANet-v2|R3": {
+          "mean": 17.18,
+          "lo": 5.84,
+          "hi": 28.52,
+          "category": "A"
+        },
+        "EEGNet - CSOANet-v2|R4": {
+          "mean": 6.68,
+          "lo": 2.71,
+          "hi": 10.65,
+          "category": "A"
+        },
+        "ShallowConvNet - MI-BMInet|R1": {
+          "mean": -3.37,
+          "lo": -6.53,
+          "hi": -0.21,
+          "category": "B"
+        },
+        "ShallowConvNet - MI-BMInet|R2": {
+          "mean": -0.75,
+          "lo": -4.37,
+          "hi": 2.88,
+          "category": "I"
+        },
+        "ShallowConvNet - MI-BMInet|R3": {
+          "mean": -0.91,
+          "lo": -4.15,
+          "hi": 2.33,
+          "category": "I"
+        },
+        "ShallowConvNet - MI-BMInet|R4": {
+          "mean": -1.21,
+          "lo": -3.91,
+          "hi": 1.49,
+          "category": "I"
+        },
+        "ShallowConvNet - CSOANet-v2|R1": {
+          "mean": 3.4,
+          "lo": 0.81,
+          "hi": 6.0,
+          "category": "A"
+        },
+        "ShallowConvNet - CSOANet-v2|R2": {
+          "mean": 4.43,
+          "lo": 2.03,
+          "hi": 6.82,
+          "category": "A"
+        },
+        "ShallowConvNet - CSOANet-v2|R3": {
+          "mean": 16.64,
+          "lo": 5.91,
+          "hi": 27.36,
+          "category": "A"
+        },
+        "ShallowConvNet - CSOANet-v2|R4": {
+          "mean": 5.23,
+          "lo": 1.84,
+          "hi": 8.62,
+          "category": "A"
+        },
+        "MI-BMInet - CSOANet-v2|R1": {
+          "mean": 6.76,
+          "lo": 2.78,
+          "hi": 10.74,
+          "category": "A"
+        },
+        "MI-BMInet - CSOANet-v2|R2": {
+          "mean": 5.17,
+          "lo": 2.4,
+          "hi": 7.94,
+          "category": "A"
+        },
+        "MI-BMInet - CSOANet-v2|R3": {
+          "mean": 17.54,
+          "lo": 6.42,
+          "hi": 28.66,
+          "category": "A"
+        },
+        "MI-BMInet - CSOANet-v2|R4": {
+          "mean": 6.43,
+          "lo": 2.81,
+          "hi": 10.05,
+          "category": "A"
+        }
+      },
+      "n_definitive": 14,
+      "n_intervals": 24,
+      "definitive_changes": 0,
+      "outcome": "intermediate"
+    },
+    "corrected_noR3": {
+      "cells": {
+        "EEGNet - ShallowConvNet|R1": {
+          "mean": 2.85,
+          "lo": -1.02,
+          "hi": 6.71,
+          "category": "I"
+        },
+        "EEGNet - ShallowConvNet|R2": {
+          "mean": 0.54,
+          "lo": -3.32,
+          "hi": 4.4,
+          "category": "I"
+        },
+        "EEGNet - ShallowConvNet|R4": {
+          "mean": 1.46,
+          "lo": -1.51,
+          "hi": 4.42,
+          "category": "I"
+        },
+        "EEGNet - MI-BMInet|R1": {
+          "mean": -0.53,
+          "lo": -3.4,
+          "hi": 2.35,
+          "category": "I"
+        },
+        "EEGNet - MI-BMInet|R2": {
+          "mean": -0.19,
+          "lo": -1.96,
+          "hi": 1.59,
+          "category": "E"
+        },
+        "EEGNet - MI-BMInet|R4": {
+          "mean": 0.25,
+          "lo": -1.12,
+          "hi": 1.61,
+          "category": "E"
+        },
+        "EEGNet - CSOANet-v2|R1": {
+          "mean": 6.23,
+          "lo": 1.81,
+          "hi": 10.66,
+          "category": "A"
+        },
+        "EEGNet - CSOANet-v2|R2": {
+          "mean": 4.97,
+          "lo": 1.29,
+          "hi": 8.64,
+          "category": "A"
+        },
+        "EEGNet - CSOANet-v2|R4": {
+          "mean": 6.68,
+          "lo": 2.89,
+          "hi": 10.47,
+          "category": "A"
+        },
+        "ShallowConvNet - MI-BMInet|R1": {
+          "mean": -3.37,
+          "lo": -6.39,
+          "hi": -0.35,
+          "category": "B"
+        },
+        "ShallowConvNet - MI-BMInet|R2": {
+          "mean": -0.75,
+          "lo": -4.2,
+          "hi": 2.71,
+          "category": "I"
+        },
+        "ShallowConvNet - MI-BMInet|R4": {
+          "mean": -1.21,
+          "lo": -3.79,
+          "hi": 1.37,
+          "category": "I"
+        },
+        "ShallowConvNet - CSOANet-v2|R1": {
+          "mean": 3.4,
+          "lo": 0.92,
+          "hi": 5.88,
+          "category": "A"
+        },
+        "ShallowConvNet - CSOANet-v2|R2": {
+          "mean": 4.43,
+          "lo": 2.14,
+          "hi": 6.71,
+          "category": "A"
+        },
+        "ShallowConvNet - CSOANet-v2|R4": {
+          "mean": 5.23,
+          "lo": 1.99,
+          "hi": 8.47,
+          "category": "A"
+        },
+        "MI-BMInet - CSOANet-v2|R1": {
+          "mean": 6.76,
+          "lo": 2.96,
+          "hi": 10.56,
+          "category": "A"
+        },
+        "MI-BMInet - CSOANet-v2|R2": {
+          "mean": 5.17,
+          "lo": 2.53,
+          "hi": 7.81,
+          "category": "A"
+        },
+        "MI-BMInet - CSOANet-v2|R4": {
+          "mean": 6.43,
+          "lo": 2.98,
+          "hi": 9.89,
+          "category": "A"
+        }
+      },
+      "n_definitive": 12,
+      "n_intervals": 18,
+      "definitive_changes": 0,
+      "outcome": "B1"
+    }
+  },
+  "contrasts": {
+    "HB-type: ShallowConvNet-MN (R1nc - R4) minus mean of others": {
+      "mean": -1.81,
+      "lo": -3.19,
+      "hi": -0.5,
+      "p": 0.0098
+    },
+    "HC-type: CSOANet-v2 (R3 - R4) minus mean of others": {
+      "mean": -11.08,
+      "lo": -15.75,
+      "hi": -6.37,
+      "p": 0.0021
+    },
+    "R1nc - R4 | EEGNet": {
+      "mean": -0.35,
+      "lo": -1.52,
+      "hi": 0.79,
+      "p": 0.6614
+    },
+    "R1nc - R4 | ShallowConvNet": {
+      "mean": -1.77,
+      "lo": -2.96,
+      "hi": -0.49,
+      "p": 0.0056
+    },
+    "R1nc - R4 | MI-BMInet": {
+      "mean": 0.4,
+      "lo": -0.8,
+      "hi": 1.54,
+      "p": 0.4767
+    },
+    "R1nc - R4 | CSOANet-v2": {
+      "mean": 0.07,
+      "lo": -1.01,
+      "hi": 1.13,
+      "p": 0.8828
+    },
+    "(ShallowConvNet-MN - EEGNet) under R1nc minus under R2": {
+      "mean": -2.31,
+      "lo": -2.8,
+      "hi": -1.82,
+      "p": 0.0
+    },
+    "(ShallowConvNet-MN - EEGNet) under R1nc minus under R4": {
+      "mean": -1.42,
+      "lo": -2.83,
+      "hi": -0.0,
+      "p": 0.0883
+    },
+    "(ShallowConvNet-MN - MI-BMInet) under R1nc minus under R2": {
+      "mean": -2.63,
+      "lo": -3.82,
+      "hi": -1.45,
+      "p": 0.0003
+    },
+    "(ShallowConvNet-MN - MI-BMInet) under R1nc minus under R4": {
+      "mean": -2.17,
+      "lo": -3.82,
+      "hi": -0.48,
+      "p": 0.0155
+    }
+  }
+}

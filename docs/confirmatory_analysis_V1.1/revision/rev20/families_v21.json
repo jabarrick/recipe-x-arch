@@ -1,0 +1,117 @@
+{
+  "R1nc-R1 | EEGNet": {
+    "mean": 5.86,
+    "lo": 3.71,
+    "hi": 8.08,
+    "p": 0.0005,
+    "p_holm": 0.023,
+    "family": "crop",
+    "p_holm_family": 0.002
+  },
+  "R1nc-R1 | ShallowConvNet": {
+    "mean": 3.98,
+    "lo": 2.55,
+    "hi": 5.33,
+    "p": 0.0001,
+    "p_holm": 0.0051,
+    "family": "crop",
+    "p_holm_family": 0.0005
+  },
+  "R1nc-R1 | MI-BMInet": {
+    "mean": 3.74,
+    "lo": 2.01,
+    "hi": 5.45,
+    "p": 0.0007,
+    "p_holm": 0.0287,
+    "family": "crop",
+    "p_holm_family": 0.0021
+  },
+  "R1nc-R1 | CSOANet-v2": {
+    "mean": 1.07,
+    "lo": -0.06,
+    "hi": 2.18,
+    "p": 0.062,
+    "p_holm": 0.93,
+    "family": "crop",
+    "p_holm_family": 0.062
+  },
+  "EEGNet-CSOANet-v2 gap: R1nc minus R1": {
+    "mean": 4.78,
+    "lo": 2.66,
+    "hi": 6.88,
+    "p": 0.0011,
+    "p_holm": 0.0374,
+    "family": "crop",
+    "p_holm_family": 0.0022
+  },
+  "ShallowConvNet-MN - ShallowConvNet | R1": {
+    "mean": -0.1,
+    "lo": -0.66,
+    "hi": 0.46,
+    "p": 0.6978,
+    "p_holm": 1.0,
+    "family": "maxnorm",
+    "p_holm_family": 1.0
+  },
+  "ShallowConvNet-MN - ShallowConvNet | R1nc": {
+    "mean": -0.2,
+    "lo": -0.9,
+    "hi": 0.48,
+    "p": 0.5107,
+    "p_holm": 1.0,
+    "family": "maxnorm",
+    "p_holm_family": 1.0
+  },
+  "ShallowConvNet-MN - ShallowConvNet | R2": {
+    "mean": 3.48,
+    "lo": 1.95,
+    "hi": 5.01,
+    "p": 0.0005,
+    "p_holm": 0.023,
+    "family": "maxnorm",
+    "p_holm_family": 0.002
+  },
+  "ShallowConvNet-MN - ShallowConvNet | R3": {
+    "mean": 4.39,
+    "lo": 2.58,
+    "hi": 6.26,
+    "p": 0.0003,
+    "p_holm": 0.015,
+    "family": "maxnorm",
+    "p_holm_family": 0.0015
+  },
+  "ShallowConvNet-MN - ShallowConvNet | R4": {
+    "mean": 1.01,
+    "lo": 0.34,
+    "hi": 1.64,
+    "p": 0.0072,
+    "p_holm": 0.2016,
+    "family": "maxnorm",
+    "p_holm_family": 0.0216
+  },
+  "HB-type: ShallowConvNet-MN (R1nc - R4) minus mean of others": {
+    "mean": -1.81,
+    "lo": -3.19,
+    "hi": -0.5,
+    "p": 0.0098,
+    "family": "remaining",
+    "p_holm_family": 0.0098
+  },
+  "HC-type: CSOANet-v2 (R3 - R4) minus mean of others": {
+    "mean": -11.08,
+    "lo": -15.75,
+    "hi": -6.37,
+    "p": 0.0021,
+    "family": "remaining",
+    "p_holm_family": 0.0042
+  },
+  "R2va-R2 | mean of four": {
+    "mean": 1.45,
+    "lo": 0.27,
+    "hi": 2.6,
+    "p": 0.0084,
+    "p_holm": 0.21,
+    "family": "R2va",
+    "p_holm_family": 0.0084
+  }
+}
