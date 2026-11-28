@@ -50,7 +50,11 @@ def cr1(x, cl):
 def combine(per_split):
     """per_split: list of (mean, se, G). Conservative combination; t on G-1 df."""
     m = float(np.mean([p[0] for p in per_split])); se = float(np.mean([p[1] for p in per_split]))
-    df = min(p[2] for p in per_split) - 1; t = m / se; p = float(2 * stats.t.sf(abs(t), df))
+    df = min(p[2] for p in per_split) - 1
+    if se > 0:
+        t = m / se; p = float(2 * stats.t.sf(abs(t), df))
+    else:  # every subject has the same contrast (e.g. all runs at chance): no sampling variability to test against
+        t = 0.0 if m == 0 else float(np.sign(m)) * np.inf; p = 1.0 if m == 0 else 0.0
     ci = lambda lev: [m - stats.t.ppf(1 - (1 - lev) / 2, df) * se, m + stats.t.ppf(1 - (1 - lev) / 2, df) * se]
     return dict(mean=m, se=se, df=df, t=t, p=p, ci95=ci(.95), ci90=ci(.90),
                 per_split=[dict(mean=a, se=b, clusters=c) for a, b, c in per_split])
