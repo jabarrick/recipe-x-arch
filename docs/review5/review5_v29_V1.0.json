@@ -1,0 +1,511 @@
+{
+  "R5": {
+    "cell_means": {
+      "EEGNet": {
+        "R1nc": 76.47,
+        "R2": 75.91,
+        "R3": 76.57,
+        "R4": 76.82,
+        "R5": 75.58
+      },
+      "ShallowConvNet-MN": {
+        "R1nc": 73.6,
+        "R2": 75.34,
+        "R3": 75.99,
+        "R4": 75.37,
+        "R5": 75.27
+      },
+      "MI-BMInet": {
+        "R1nc": 76.98,
+        "R2": 76.09,
+        "R3": 76.89,
+        "R4": 76.58,
+        "R5": 76.09
+      },
+      "CSOANet-v2": {
+        "R1nc": 70.2,
+        "R2": 70.92,
+        "R3": 59.27,
+        "R4": 70.13,
+        "R5": 70.18
+      }
+    },
+    "cell_means_by_dataset": {
+      "Cho2017": {
+        "EEGNet": 71.72,
+        "ShallowConvNet-MN": 71.54,
+        "MI-BMInet": 72.97,
+        "CSOANet-v2": 68.59
+      },
+      "Lee2019_MI": {
+        "EEGNet": 79.3,
+        "ShallowConvNet-MN": 78.86,
+        "MI-BMInet": 79.09,
+        "CSOANet-v2": 71.71
+      }
+    },
+    "contrasts": {
+      "R5 - R4 | EEGNet": {
+        "mean": -1.24,
+        "lo": -2.69,
+        "hi": 0.07,
+        "p": 0.0604,
+        "se_cluster": 0.641,
+        "se_subject": 0.336,
+        "p_holm": 0.2416
+      },
+      "(R5 - R4) EEGNet minus mean of others": {
+        "mean": -1.06,
+        "lo": -2.81,
+        "hi": 0.4,
+        "p": 0.2227,
+        "se_cluster": 0.751,
+        "se_subject": 0.474,
+        "p_holm": 0.6736
+      },
+      "R5 - R4 | ShallowConvNet-MN": {
+        "mean": -0.1,
+        "lo": -1.12,
+        "hi": 0.95,
+        "p": 0.8236,
+        "se_cluster": 0.455,
+        "se_subject": 0.431,
+        "p_holm": 1.0
+      },
+      "(R5 - R4) ShallowConvNet-MN minus mean of others": {
+        "mean": 0.46,
+        "lo": -0.85,
+        "hi": 1.8,
+        "p": 0.4759,
+        "se_cluster": 0.615,
+        "se_subject": 0.424,
+        "p_holm": 0.9518
+      },
+      "R5 - R4 | MI-BMInet": {
+        "mean": -0.49,
+        "lo": -1.51,
+        "hi": 0.56,
+        "p": 0.3162,
+        "se_cluster": 0.462,
+        "se_subject": 0.399,
+        "p_holm": 0.9486
+      },
+      "(R5 - R4) MI-BMInet minus mean of others": {
+        "mean": -0.06,
+        "lo": -0.65,
+        "hi": 0.51,
+        "p": 0.804,
+        "se_cluster": 0.257,
+        "se_subject": 0.297,
+        "subject_se_t": [
+          -0.73,
+          0.61
+        ],
+        "p_holm": 0.9518
+      },
+      "R5 - R4 | CSOANet-v2": {
+        "mean": 0.05,
+        "lo": -1.12,
+        "hi": 1.22,
+        "p": 0.924,
+        "se_cluster": 0.51,
+        "se_subject": 0.42,
+        "p_holm": 1.0
+      },
+      "(R5 - R4) CSOANet-v2 minus mean of others": {
+        "mean": 0.66,
+        "lo": -0.34,
+        "hi": 1.64,
+        "p": 0.1684,
+        "se_cluster": 0.441,
+        "se_subject": 0.358,
+        "p_holm": 0.6736
+      },
+      "EEGNet - CSOANet-v2 | R1nc": {
+        "mean": 6.28,
+        "lo": 3.84,
+        "hi": 8.37,
+        "p": 0.0022,
+        "se_cluster": 1.06,
+        "se_subject": 0.654
+      },
+      "EEGNet - CSOANet-v2 | R2": {
+        "mean": 4.99,
+        "lo": 3.12,
+        "hi": 6.58,
+        "p": 0.0017,
+        "se_cluster": 0.801,
+        "se_subject": 0.624
+      },
+      "EEGNet - CSOANet-v2 | R4": {
+        "mean": 6.7,
+        "lo": 4.57,
+        "hi": 8.87,
+        "p": 0.0005,
+        "se_cluster": 0.944,
+        "se_subject": 0.599
+      },
+      "EEGNet - CSOANet-v2 | R5": {
+        "mean": 5.41,
+        "lo": 3.01,
+        "hi": 7.49,
+        "p": 0.0022,
+        "se_cluster": 1.023,
+        "se_subject": 0.682
+      },
+      "gap EEGNet - CSOANet-v2: R5 minus R1nc": {
+        "mean": -0.87,
+        "lo": -2.96,
+        "hi": 1.31,
+        "p": 0.4395,
+        "se_cluster": 0.993,
+        "se_subject": 0.684
+      },
+      "gap EEGNet - CSOANet-v2: R5 minus R2": {
+        "mean": 0.42,
+        "lo": -1.88,
+        "hi": 2.37,
+        "p": 0.6961,
+        "se_cluster": 0.991,
+        "se_subject": 0.712
+      },
+      "gap EEGNet - CSOANet-v2: R5 minus R4": {
+        "mean": -1.29,
+        "lo": -3.13,
+        "hi": 0.49,
+        "p": 0.149,
+        "se_cluster": 0.802,
+        "se_subject": 0.536
+      }
+    },
+    "pairwise_R5_bonferroni24": {
+      "EEGNet - ShallowConvNet-MN": {
+        "mean": 0.31,
+        "subject": [
+          -1.56,
+          2.19
+        ],
+        "subject_cat": "I",
+        "cluster": [
+          -3.46,
+          4.17
+        ],
+        "cluster_cat": "I"
+      },
+      "EEGNet - MI-BMInet": {
+        "mean": -0.5,
+        "subject": [
+          -2.06,
+          1.05
+        ],
+        "subject_cat": "I",
+        "cluster": [
+          -3.67,
+          2.71
+        ],
+        "cluster_cat": "I"
+      },
+      "EEGNet - CSOANet-v2": {
+        "mean": 5.41,
+        "subject": [
+          3.25,
+          7.56
+        ],
+        "subject_cat": "A",
+        "cluster": [
+          1.12,
+          9.72
+        ],
+        "cluster_cat": "A"
+      },
+      "ShallowConvNet-MN - MI-BMInet": {
+        "mean": -0.82,
+        "subject": [
+          -2.04,
+          0.41
+        ],
+        "subject_cat": "I",
+        "cluster": [
+          -3.0,
+          1.34
+        ],
+        "cluster_cat": "I"
+      },
+      "ShallowConvNet-MN - CSOANet-v2": {
+        "mean": 5.09,
+        "subject": [
+          3.21,
+          6.97
+        ],
+        "subject_cat": "A",
+        "cluster": [
+          1.81,
+          8.32
+        ],
+        "cluster_cat": "A"
+      },
+      "MI-BMInet - CSOANet-v2": {
+        "mean": 5.91,
+        "subject": [
+          4.36,
+          7.46
+        ],
+        "subject_cat": "A",
+        "cluster": [
+          3.03,
+          8.77
+        ],
+        "cluster_cat": "A"
+      }
+    },
+    "runs": {
+      "n": 120,
+      "failed_test_le_55": 0,
+      "flagged": 0,
+      "min_test": 60.5,
+      "train_range": [
+        69.8,
+        98.5
+      ]
+    }
+  },
+  "fp32_R4": {
+    "cells": {
+      "EEGNet": {
+        "amp": 80.33,
+        "fp32": 80.18,
+        "diff": -0.15,
+        "t4": [
+          -0.9,
+          0.6
+        ],
+        "runs": 15,
+        "run_diff_max_abs": 3.8,
+        "failed_fp32": 0
+      },
+      "ShallowConvNet-MN": {
+        "amp": 78.5,
+        "fp32": 78.36,
+        "diff": -0.13,
+        "t4": [
+          -1.44,
+          1.16
+        ],
+        "runs": 15,
+        "run_diff_max_abs": 3.91,
+        "failed_fp32": 0
+      },
+      "MI-BMInet": {
+        "amp": 79.67,
+        "fp32": 80.11,
+        "diff": 0.44,
+        "t4": [
+          -0.54,
+          1.43
+        ],
+        "runs": 15,
+        "run_diff_max_abs": 3.55,
+        "failed_fp32": 0
+      },
+      "CSOANet-v2": {
+        "amp": 71.63,
+        "fp32": 72.06,
+        "diff": 0.43,
+        "t4": [
+          -1.33,
+          2.18
+        ],
+        "runs": 15,
+        "run_diff_max_abs": 3.82,
+        "failed_fp32": 0
+      }
+    },
+    "gap_EEGNet_minus_CSOANet": {
+      "amp": 8.7,
+      "fp32": 8.12,
+      "diff": -0.58,
+      "t4": [
+        -2.53,
+        1.37
+      ]
+    }
+  },
+  "fp32_R3_CSOANet": {
+    "amp_confirmatory": {
+      "runs": 15,
+      "failed_test_le_55": 10,
+      "partial_55_to_61": 0,
+      "flagged": 9,
+      "cell_mean": 57.4
+    },
+    "amp_rerun": {
+      "runs": 15,
+      "failed_test_le_55": 12,
+      "partial_55_to_61": 0,
+      "flagged": 11,
+      "cell_mean": 54.47
+    },
+    "fp32": {
+      "runs": 15,
+      "failed_test_le_55": 9,
+      "partial_55_to_61": 1,
+      "flagged": 9,
+      "cell_mean": 58.19
+    },
+    "same_outcome_fp32_vs_confirmatory": 8,
+    "same_outcome_fp32_vs_rerun": 8,
+    "same_outcome_rerun_vs_confirmatory": 13,
+    "runs_table": [
+      {
+        "fold": 0,
+        "seed": 0,
+        "amp_confirmatory": 75.7,
+        "amp_confirmatory_flag": 0,
+        "amp_rerun": 50.0,
+        "amp_rerun_flag": 1,
+        "fp32": 50.0,
+        "fp32_flag": 1
+      },
+      {
+        "fold": 0,
+        "seed": 1,
+        "amp_confirmatory": 52.8,
+        "amp_confirmatory_flag": 0,
+        "amp_rerun": 52.8,
+        "amp_rerun_flag": 0,
+        "fp32": 74.9,
+        "fp32_flag": 0
+      },
+      {
+        "fold": 0,
+        "seed": 2,
+        "amp_confirmatory": 50.0,
+        "amp_confirmatory_flag": 1,
+        "amp_rerun": 50.0,
+        "amp_rerun_flag": 1,
+        "fp32": 61.0,
+        "fp32_flag": 0
+      },
+      {
+        "fold": 1,
+        "seed": 0,
+        "amp_confirmatory": 51.3,
+        "amp_confirmatory_flag": 1,
+        "amp_rerun": 50.0,
+        "amp_rerun_flag": 1,
+        "fp32": 50.6,
+        "fp32_flag": 1
+      },
+      {
+        "fold": 1,
+        "seed": 1,
+        "amp_confirmatory": 50.0,
+        "amp_confirmatory_flag": 1,
+        "amp_rerun": 50.0,
+        "amp_rerun_flag": 1,
+        "fp32": 52.1,
+        "fp32_flag": 1
+      },
+      {
+        "fold": 1,
+        "seed": 2,
+        "amp_confirmatory": 70.1,
+        "amp_confirmatory_flag": 0,
+        "amp_rerun": 70.1,
+        "amp_rerun_flag": 0,
+        "fp32": 53.5,
+        "fp32_flag": 1
+      },
+      {
+        "fold": 2,
+        "seed": 0,
+        "amp_confirmatory": 50.0,
+        "amp_confirmatory_flag": 1,
+        "amp_rerun": 50.0,
+        "amp_rerun_flag": 1,
+        "fp32": 51.0,
+        "fp32_flag": 1
+      },
+      {
+        "fold": 2,
+        "seed": 1,
+        "amp_confirmatory": 68.1,
+        "amp_confirmatory_flag": 0,
+        "amp_rerun": 68.1,
+        "amp_rerun_flag": 0,
+        "fp32": 70.0,
+        "fp32_flag": 0
+      },
+      {
+        "fold": 2,
+        "seed": 2,
+        "amp_confirmatory": 50.2,
+        "amp_confirmatory_flag": 1,
+        "amp_rerun": 50.2,
+        "amp_rerun_flag": 1,
+        "fp32": 66.9,
+        "fp32_flag": 0
+      },
+      {
+        "fold": 3,
+        "seed": 0,
+        "amp_confirmatory": 50.0,
+        "amp_confirmatory_flag": 1,
+        "amp_rerun": 50.2,
+        "amp_rerun_flag": 1,
+        "fp32": 50.1,
+        "fp32_flag": 1
+      },
+      {
+        "fold": 3,
+        "seed": 1,
+        "amp_confirmatory": 52.5,
+        "amp_confirmatory_flag": 1,
+        "amp_rerun": 52.5,
+        "amp_rerun_flag": 1,
+        "fp32": 51.5,
+        "fp32_flag": 1
+      },
+      {
+        "fold": 3,
+        "seed": 2,
+        "amp_confirmatory": 51.6,
+        "amp_confirmatory_flag": 1,
+        "amp_rerun": 51.6,
+        "amp_rerun_flag": 1,
+        "fp32": 70.2,
+        "fp32_flag": 0
+      },
+      {
+        "fold": 4,
+        "seed": 0,
+        "amp_confirmatory": 71.8,
+        "amp_confirmatory_flag": 0,
+        "amp_rerun": 53.7,
+        "amp_rerun_flag": 1,
+        "fp32": 69.0,
+        "fp32_flag": 0
+      },
+      {
+        "fold": 4,
+        "seed": 1,
+        "amp_confirmatory": 52.8,
+        "amp_confirmatory_flag": 1,
+        "amp_rerun": 52.8,
+        "amp_rerun_flag": 1,
+        "fp32": 51.6,
+        "fp32_flag": 1
+      },
+      {
+        "fold": 4,
+        "seed": 2,
+        "amp_confirmatory": 65.8,
+        "amp_confirmatory_flag": 0,
+        "amp_rerun": 65.8,
+        "amp_rerun_flag": 0,
+        "fp32": 50.0,
+        "fp32_flag": 1
+      }
+    ]
+  }
+}

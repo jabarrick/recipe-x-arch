@@ -1,0 +1,1701 @@
+{
+ "window_main": {
+  "tmin 0": {
+   "pct": {
+    "n_subjects": 106,
+    "acc R1nc | EEGNet": 76.47,
+    "acc R1 | EEGNet": 70.62,
+    "cost | EEGNet": {
+     "mean": 5.86,
+     "lo": 3.64,
+     "hi": 8.08,
+     "p": 0.0005,
+     "se_cluster": 0.964,
+     "se_subject": 0.519
+    },
+    "acc R1nc | CSOANet-v2": 70.2,
+    "acc R1 | CSOANet-v2": 69.12,
+    "cost | CSOANet-v2": {
+     "mean": 1.07,
+     "lo": -0.05,
+     "hi": 2.25,
+     "p": 0.062,
+     "se_cluster": 0.509,
+     "se_subject": 0.373
+    },
+    "acc R1nc | EEGNet-GAP": 71.34,
+    "acc R1 | EEGNet-GAP": 69.44,
+    "cost | EEGNet-GAP": {
+     "mean": 1.9,
+     "lo": 1.1,
+     "hi": 2.65,
+     "p": 0.0023,
+     "se_cluster": 0.346,
+     "se_subject": 0.365,
+     "subject_se_t": [
+      1.08,
+      2.73
+     ]
+    },
+    "acc R1nc | CSOANet-v2-flat": 75.67,
+    "acc R1 | CSOANet-v2-flat": 71.84,
+    "cost | CSOANet-v2-flat": {
+     "mean": 3.83,
+     "lo": 2.34,
+     "hi": 5.32,
+     "p": 0.0008,
+     "se_cluster": 0.654,
+     "se_subject": 0.432
+    },
+    "gap effect: EEGNet - CSOANet-v2": {
+     "mean": 4.78,
+     "lo": 2.75,
+     "hi": 7.01,
+     "p": 0.0011,
+     "se_cluster": 0.942,
+     "se_subject": 0.565
+    },
+    "swap: EEGNet-GAP - EEGNet": {
+     "mean": -3.95,
+     "lo": -5.91,
+     "hi": -2.16,
+     "p": 0.0011,
+     "se_cluster": 0.842,
+     "se_subject": 0.494
+    },
+    "swap: CSOANet-v2-flat - CSOANet-v2": {
+     "mean": 2.76,
+     "lo": 1.93,
+     "hi": 3.57,
+     "p": 0.0004,
+     "se_cluster": 0.366,
+     "se_subject": 0.486,
+     "subject_se_t": [
+      1.66,
+      3.86
+     ]
+    },
+    "same head (GAP): EEGNet-GAP - CSOANet-v2": {
+     "mean": 0.83,
+     "lo": -0.36,
+     "hi": 2.03,
+     "p": 0.1566,
+     "se_cluster": 0.537,
+     "se_subject": 0.454
+    },
+    "same head (flat): EEGNet - CSOANet-v2-flat": {
+     "mean": 2.02,
+     "lo": 0.36,
+     "hi": 3.83,
+     "p": 0.0151,
+     "se_cluster": 0.767,
+     "se_subject": 0.494
+    },
+    "lead EEGNet - CSOANet-v2 | R1nc": {
+     "mean": 6.28,
+     "lo": 3.84,
+     "hi": 8.37,
+     "p": 0.0022,
+     "se_cluster": 1.06,
+     "se_subject": 0.654
+    }
+   },
+   "logit": {
+    "n_subjects": 106,
+    "acc R1nc | EEGNet": 1.33,
+    "acc R1 | EEGNet": 1.01,
+    "cost | EEGNet": {
+     "mean": 0.33,
+     "lo": 0.19,
+     "hi": 0.46,
+     "p": 0.0008,
+     "se_cluster": 0.057,
+     "se_subject": 0.029
+    },
+    "acc R1nc | CSOANet-v2": 0.99,
+    "acc R1 | CSOANet-v2": 0.92,
+    "cost | CSOANet-v2": {
+     "mean": 0.07,
+     "lo": -0.0,
+     "hi": 0.14,
+     "p": 0.0524,
+     "se_cluster": 0.031,
+     "se_subject": 0.026
+    },
+    "acc R1nc | EEGNet-GAP": 1.05,
+    "acc R1 | EEGNet-GAP": 0.96,
+    "cost | EEGNet-GAP": {
+     "mean": 0.08,
+     "lo": 0.04,
+     "hi": 0.13,
+     "p": 0.007,
+     "se_cluster": 0.021,
+     "se_subject": 0.02
+    },
+    "acc R1nc | CSOANet-v2-flat": 1.28,
+    "acc R1 | CSOANet-v2-flat": 1.05,
+    "cost | CSOANet-v2-flat": {
+     "mean": 0.22,
+     "lo": 0.12,
+     "hi": 0.33,
+     "p": 0.0007,
+     "se_cluster": 0.045,
+     "se_subject": 0.029
+    },
+    "gap effect: EEGNet - CSOANet-v2": {
+     "mean": 0.26,
+     "lo": 0.13,
+     "hi": 0.39,
+     "p": 0.0007,
+     "se_cluster": 0.059,
+     "se_subject": 0.035
+    },
+    "swap: EEGNet-GAP - EEGNet": {
+     "mean": -0.24,
+     "lo": -0.36,
+     "hi": -0.12,
+     "p": 0.0006,
+     "se_cluster": 0.052,
+     "se_subject": 0.028
+    },
+    "swap: CSOANet-v2-flat - CSOANet-v2": {
+     "mean": 0.15,
+     "lo": 0.08,
+     "hi": 0.23,
+     "p": 0.0013,
+     "se_cluster": 0.032,
+     "se_subject": 0.037,
+     "subject_se_t": [
+      0.07,
+      0.24
+     ]
+    },
+    "same head (GAP): EEGNet-GAP - CSOANet-v2": {
+     "mean": 0.01,
+     "lo": -0.06,
+     "hi": 0.09,
+     "p": 0.6805,
+     "se_cluster": 0.034,
+     "se_subject": 0.029
+    },
+    "same head (flat): EEGNet - CSOANet-v2-flat": {
+     "mean": 0.1,
+     "lo": 0.02,
+     "hi": 0.2,
+     "p": 0.0193,
+     "se_cluster": 0.042,
+     "se_subject": 0.03
+    },
+    "lead EEGNet - CSOANet-v2 | R1nc": {
+     "mean": 0.34,
+     "lo": 0.19,
+     "hi": 0.5,
+     "p": 0.0022,
+     "se_cluster": 0.069,
+     "se_subject": 0.047
+    }
+   }
+  },
+  "tmin 0.5": {
+   "pct": {
+    "n_subjects": 106,
+    "acc R1nc | EEGNet": 72.99,
+    "acc R1 | EEGNet": 70.53,
+    "cost | EEGNet": {
+     "mean": 2.46,
+     "lo": 1.25,
+     "hi": 3.76,
+     "p": 0.003,
+     "se_cluster": 0.558,
+     "se_subject": 0.419
+    },
+    "acc R1nc | CSOANet-v2": 69.7,
+    "acc R1 | CSOANet-v2": 69.24,
+    "cost | CSOANet-v2": {
+     "mean": 0.46,
+     "lo": -0.42,
+     "hi": 1.34,
+     "p": 0.2575,
+     "se_cluster": 0.386,
+     "se_subject": 0.336
+    },
+    "acc R1nc | EEGNet-GAP": 71.05,
+    "acc R1 | EEGNet-GAP": 70.19,
+    "cost | EEGNet-GAP": {
+     "mean": 0.87,
+     "lo": 0.17,
+     "hi": 1.57,
+     "p": 0.0169,
+     "se_cluster": 0.308,
+     "se_subject": 0.313,
+     "subject_se_t": [
+      0.16,
+      1.57
+     ]
+    },
+    "acc R1nc | CSOANet-v2-flat": 71.8,
+    "acc R1 | CSOANet-v2-flat": 69.89,
+    "cost | CSOANet-v2-flat": {
+     "mean": 1.91,
+     "lo": 0.88,
+     "hi": 2.9,
+     "p": 0.0003,
+     "se_cluster": 0.423,
+     "se_subject": 0.395
+    },
+    "gap effect: EEGNet - CSOANet-v2": {
+     "mean": 2.0,
+     "lo": 0.97,
+     "hi": 3.06,
+     "p": 0.0024,
+     "se_cluster": 0.476,
+     "se_subject": 0.447
+    },
+    "swap: EEGNet-GAP - EEGNet": {
+     "mean": -1.6,
+     "lo": -3.04,
+     "hi": -0.16,
+     "p": 0.0343,
+     "se_cluster": 0.627,
+     "se_subject": 0.409
+    },
+    "swap: CSOANet-v2-flat - CSOANet-v2": {
+     "mean": 1.45,
+     "lo": 0.24,
+     "hi": 2.64,
+     "p": 0.0238,
+     "se_cluster": 0.53,
+     "se_subject": 0.436
+    },
+    "same head (GAP): EEGNet-GAP - CSOANet-v2": {
+     "mean": 0.4,
+     "lo": -0.6,
+     "hi": 1.41,
+     "p": 0.4139,
+     "se_cluster": 0.455,
+     "se_subject": 0.347
+    },
+    "same head (flat): EEGNet - CSOANet-v2-flat": {
+     "mean": 0.55,
+     "lo": -0.57,
+     "hi": 1.71,
+     "p": 0.2972,
+     "se_cluster": 0.499,
+     "se_subject": 0.38
+    },
+    "lead EEGNet - CSOANet-v2 | R1nc": {
+     "mean": 3.29,
+     "lo": 1.78,
+     "hi": 4.49,
+     "p": 0.0029,
+     "se_cluster": 0.669,
+     "se_subject": 0.59
+    }
+   },
+   "logit": {
+    "n_subjects": 106,
+    "acc R1nc | EEGNet": 1.14,
+    "acc R1 | EEGNet": 1.01,
+    "cost | EEGNet": {
+     "mean": 0.12,
+     "lo": 0.05,
+     "hi": 0.19,
+     "p": 0.0074,
+     "se_cluster": 0.033,
+     "se_subject": 0.025
+    },
+    "acc R1nc | CSOANet-v2": 0.96,
+    "acc R1 | CSOANet-v2": 0.93,
+    "cost | CSOANet-v2": {
+     "mean": 0.03,
+     "lo": -0.03,
+     "hi": 0.09,
+     "p": 0.3048,
+     "se_cluster": 0.025,
+     "se_subject": 0.019
+    },
+    "acc R1nc | EEGNet-GAP": 1.04,
+    "acc R1 | EEGNet-GAP": 1.0,
+    "cost | EEGNet-GAP": {
+     "mean": 0.04,
+     "lo": 0.0,
+     "hi": 0.09,
+     "p": 0.046,
+     "se_cluster": 0.021,
+     "se_subject": 0.022,
+     "subject_se_t": [
+      -0.01,
+      0.09
+     ]
+    },
+    "acc R1nc | CSOANet-v2-flat": 1.06,
+    "acc R1 | CSOANet-v2-flat": 0.96,
+    "cost | CSOANet-v2-flat": {
+     "mean": 0.09,
+     "lo": 0.04,
+     "hi": 0.16,
+     "p": 0.0006,
+     "se_cluster": 0.025,
+     "se_subject": 0.024
+    },
+    "gap effect: EEGNet - CSOANet-v2": {
+     "mean": 0.1,
+     "lo": 0.03,
+     "hi": 0.16,
+     "p": 0.0089,
+     "se_cluster": 0.029,
+     "se_subject": 0.027
+    },
+    "swap: EEGNet-GAP - EEGNet": {
+     "mean": -0.08,
+     "lo": -0.17,
+     "hi": 0.01,
+     "p": 0.0741,
+     "se_cluster": 0.039,
+     "se_subject": 0.025
+    },
+    "swap: CSOANet-v2-flat - CSOANet-v2": {
+     "mean": 0.07,
+     "lo": -0.0,
+     "hi": 0.13,
+     "p": 0.0535,
+     "se_cluster": 0.03,
+     "se_subject": 0.027
+    },
+    "same head (GAP): EEGNet-GAP - CSOANet-v2": {
+     "mean": 0.02,
+     "lo": -0.05,
+     "hi": 0.08,
+     "p": 0.5572,
+     "se_cluster": 0.03,
+     "se_subject": 0.023
+    },
+    "same head (flat): EEGNet - CSOANet-v2-flat": {
+     "mean": 0.03,
+     "lo": -0.04,
+     "hi": 0.1,
+     "p": 0.3894,
+     "se_cluster": 0.031,
+     "se_subject": 0.024
+    },
+    "lead EEGNet - CSOANet-v2 | R1nc": {
+     "mean": 0.18,
+     "lo": 0.1,
+     "hi": 0.23,
+     "p": 0.003,
+     "se_cluster": 0.032,
+     "se_subject": 0.035,
+     "subject_se_t": [
+      0.1,
+      0.26
+     ]
+    }
+   }
+  },
+  "tmin 1": {
+   "pct": {
+    "n_subjects": 106,
+    "acc R1nc | EEGNet": 69.06,
+    "acc R1 | EEGNet": 68.9,
+    "cost | EEGNet": {
+     "mean": 0.16,
+     "lo": -0.62,
+     "hi": 1.06,
+     "p": 0.7067,
+     "se_cluster": 0.387,
+     "se_subject": 0.309
+    },
+    "acc R1nc | CSOANet-v2": 66.92,
+    "acc R1 | CSOANet-v2": 66.94,
+    "cost | CSOANet-v2": {
+     "mean": -0.02,
+     "lo": -0.6,
+     "hi": 0.51,
+     "p": 0.9433,
+     "se_cluster": 0.245,
+     "se_subject": 0.265,
+     "subject_se_t": [
+      -0.62,
+      0.58
+     ]
+    },
+    "acc R1nc | EEGNet-GAP": 68.39,
+    "acc R1 | EEGNet-GAP": 67.95,
+    "cost | EEGNet-GAP": {
+     "mean": 0.44,
+     "lo": -0.31,
+     "hi": 1.08,
+     "p": 0.2165,
+     "se_cluster": 0.323,
+     "se_subject": 0.273
+    },
+    "acc R1nc | CSOANet-v2-flat": 68.15,
+    "acc R1 | CSOANet-v2-flat": 66.92,
+    "cost | CSOANet-v2-flat": {
+     "mean": 1.24,
+     "lo": 0.53,
+     "hi": 1.86,
+     "p": 0.005,
+     "se_cluster": 0.309,
+     "se_subject": 0.276
+    },
+    "gap effect: EEGNet - CSOANet-v2": {
+     "mean": 0.18,
+     "lo": -0.91,
+     "hi": 1.35,
+     "p": 0.7283,
+     "se_cluster": 0.511,
+     "se_subject": 0.368
+    },
+    "swap: EEGNet-GAP - EEGNet": {
+     "mean": 0.28,
+     "lo": -1.07,
+     "hi": 1.33,
+     "p": 0.7048,
+     "se_cluster": 0.597,
+     "se_subject": 0.377
+    },
+    "swap: CSOANet-v2-flat - CSOANet-v2": {
+     "mean": 1.26,
+     "lo": 0.73,
+     "hi": 1.83,
+     "p": 0.002,
+     "se_cluster": 0.251,
+     "se_subject": 0.387,
+     "subject_se_t": [
+      0.38,
+      2.13
+     ]
+    },
+    "same head (GAP): EEGNet-GAP - CSOANet-v2": {
+     "mean": 0.46,
+     "lo": -0.64,
+     "hi": 1.56,
+     "p": 0.3881,
+     "se_cluster": 0.496,
+     "se_subject": 0.332
+    },
+    "same head (flat): EEGNet - CSOANet-v2-flat": {
+     "mean": -1.08,
+     "lo": -2.06,
+     "hi": -0.13,
+     "p": 0.0277,
+     "se_cluster": 0.43,
+     "se_subject": 0.358
+    },
+    "lead EEGNet - CSOANet-v2 | R1nc": {
+     "mean": 2.14,
+     "lo": 1.46,
+     "hi": 2.97,
+     "p": 0.0007,
+     "se_cluster": 0.363,
+     "se_subject": 0.383,
+     "subject_se_t": [
+      1.28,
+      3.01
+     ]
+    }
+   },
+   "logit": {
+    "n_subjects": 106,
+    "acc R1nc | EEGNet": 0.93,
+    "acc R1 | EEGNet": 0.93,
+    "cost | EEGNet": {
+     "mean": 0.01,
+     "lo": -0.04,
+     "hi": 0.06,
+     "p": 0.7761,
+     "se_cluster": 0.021,
+     "se_subject": 0.018
+    },
+    "acc R1nc | CSOANet-v2": 0.79,
+    "acc R1 | CSOANet-v2": 0.8,
+    "cost | CSOANet-v2": {
+     "mean": -0.01,
+     "lo": -0.05,
+     "hi": 0.02,
+     "p": 0.6013,
+     "se_cluster": 0.017,
+     "se_subject": 0.016
+    },
+    "acc R1nc | EEGNet-GAP": 0.89,
+    "acc R1 | EEGNet-GAP": 0.87,
+    "cost | EEGNet-GAP": {
+     "mean": 0.02,
+     "lo": -0.02,
+     "hi": 0.07,
+     "p": 0.2628,
+     "se_cluster": 0.02,
+     "se_subject": 0.016
+    },
+    "acc R1nc | CSOANet-v2-flat": 0.87,
+    "acc R1 | CSOANet-v2-flat": 0.8,
+    "cost | CSOANet-v2-flat": {
+     "mean": 0.07,
+     "lo": 0.02,
+     "hi": 0.11,
+     "p": 0.0107,
+     "se_cluster": 0.019,
+     "se_subject": 0.016
+    },
+    "gap effect: EEGNet - CSOANet-v2": {
+     "mean": 0.02,
+     "lo": -0.05,
+     "hi": 0.09,
+     "p": 0.6765,
+     "se_cluster": 0.033,
+     "se_subject": 0.024
+    },
+    "swap: EEGNet-GAP - EEGNet": {
+     "mean": 0.02,
+     "lo": -0.05,
+     "hi": 0.07,
+     "p": 0.6047,
+     "se_cluster": 0.029,
+     "se_subject": 0.023
+    },
+    "swap: CSOANet-v2-flat - CSOANet-v2": {
+     "mean": 0.08,
+     "lo": 0.04,
+     "hi": 0.12,
+     "p": 0.0013,
+     "se_cluster": 0.019,
+     "se_subject": 0.022,
+     "subject_se_t": [
+      0.03,
+      0.13
+     ]
+    },
+    "same head (GAP): EEGNet-GAP - CSOANet-v2": {
+     "mean": 0.03,
+     "lo": -0.04,
+     "hi": 0.1,
+     "p": 0.3631,
+     "se_cluster": 0.032,
+     "se_subject": 0.019
+    },
+    "same head (flat): EEGNet - CSOANet-v2-flat": {
+     "mean": -0.06,
+     "lo": -0.13,
+     "hi": 0.0,
+     "p": 0.0633,
+     "se_cluster": 0.029,
+     "se_subject": 0.024
+    },
+    "lead EEGNet - CSOANet-v2 | R1nc": {
+     "mean": 0.14,
+     "lo": 0.08,
+     "hi": 0.22,
+     "p": 0.0011,
+     "se_cluster": 0.034,
+     "se_subject": 0.026
+    }
+   }
+  },
+  "change with window start": {
+   "cost at 0.5 s minus cost at 0 | EEGNet": {
+    "mean": -3.39,
+    "lo": -5.2,
+    "hi": -1.42,
+    "p": 0.0005,
+    "se_cluster": 0.818,
+    "se_subject": 0.436
+   },
+   "R1nc accuracy at 0.5 s minus at 0 | EEGNet": {
+    "mean": -3.48,
+    "lo": -5.83,
+    "hi": -0.81,
+    "p": 0.0012,
+    "se_cluster": 1.003,
+    "se_subject": 0.442
+   },
+   "cost at 1 s minus cost at 0 | EEGNet": {
+    "mean": -5.69,
+    "lo": -8.16,
+    "hi": -3.21,
+    "p": 0.0011,
+    "se_cluster": 1.071,
+    "se_subject": 0.568
+   },
+   "R1nc accuracy at 1 s minus at 0 | EEGNet": {
+    "mean": -7.41,
+    "lo": -10.87,
+    "hi": -3.92,
+    "p": 0.0025,
+    "se_cluster": 1.561,
+    "se_subject": 0.767
+   },
+   "cost at 0.5 s minus cost at 0 | CSOANet-v2": {
+    "mean": -0.61,
+    "lo": -1.82,
+    "hi": 0.64,
+    "p": 0.2718,
+    "se_cluster": 0.533,
+    "se_subject": 0.507
+   },
+   "R1nc accuracy at 0.5 s minus at 0 | CSOANet-v2": {
+    "mean": -0.5,
+    "lo": -1.65,
+    "hi": 0.73,
+    "p": 0.3572,
+    "se_cluster": 0.531,
+    "se_subject": 0.491
+   },
+   "cost at 1 s minus cost at 0 | CSOANet-v2": {
+    "mean": -1.09,
+    "lo": -2.35,
+    "hi": 0.18,
+    "p": 0.0827,
+    "se_cluster": 0.551,
+    "se_subject": 0.432
+   },
+   "R1nc accuracy at 1 s minus at 0 | CSOANet-v2": {
+    "mean": -3.28,
+    "lo": -4.87,
+    "hi": -1.72,
+    "p": 0.0009,
+    "se_cluster": 0.679,
+    "se_subject": 0.512
+   },
+   "cost at 0.5 s minus cost at 0 | EEGNet-GAP": {
+    "mean": -1.04,
+    "lo": -2.36,
+    "hi": 0.38,
+    "p": 0.125,
+    "se_cluster": 0.619,
+    "se_subject": 0.446
+   },
+   "R1nc accuracy at 0.5 s minus at 0 | EEGNet-GAP": {
+    "mean": -0.29,
+    "lo": -1.69,
+    "hi": 1.07,
+    "p": 0.6249,
+    "se_cluster": 0.586,
+    "se_subject": 0.414
+   },
+   "cost at 1 s minus cost at 0 | EEGNet-GAP": {
+    "mean": -1.47,
+    "lo": -2.75,
+    "hi": -0.27,
+    "p": 0.0217,
+    "se_cluster": 0.572,
+    "se_subject": 0.471
+   },
+   "R1nc accuracy at 1 s minus at 0 | EEGNet-GAP": {
+    "mean": -2.95,
+    "lo": -4.15,
+    "hi": -1.77,
+    "p": 0.0002,
+    "se_cluster": 0.515,
+    "se_subject": 0.509
+   },
+   "cost at 0.5 s minus cost at 0 | CSOANet-v2-flat": {
+    "mean": -1.93,
+    "lo": -4.23,
+    "hi": 0.43,
+    "p": 0.0969,
+    "se_cluster": 1.013,
+    "se_subject": 0.565
+   },
+   "R1nc accuracy at 0.5 s minus at 0 | CSOANet-v2-flat": {
+    "mean": -3.87,
+    "lo": -6.97,
+    "hi": -0.73,
+    "p": 0.0269,
+    "se_cluster": 1.366,
+    "se_subject": 0.566
+   },
+   "cost at 1 s minus cost at 0 | CSOANet-v2-flat": {
+    "mean": -2.59,
+    "lo": -4.25,
+    "hi": -0.91,
+    "p": 0.006,
+    "se_cluster": 0.728,
+    "se_subject": 0.472
+   },
+   "R1nc accuracy at 1 s minus at 0 | CSOANet-v2-flat": {
+    "mean": -7.52,
+    "lo": -10.33,
+    "hi": -4.61,
+    "p": 0.0005,
+    "se_cluster": 1.253,
+    "se_subject": 0.723
+   }
+  }
+ },
+ "window_Cho2017_means": {
+  "CSOANet-v2|0": {
+   "R1": 68.78,
+   "R1nc": 68.79,
+   "cost": 0.01
+  },
+  "CSOANet-v2-flat|0": {
+   "R1": 70.41,
+   "R1nc": 72.68,
+   "cost": 2.27
+  },
+  "EEGNet|0": {
+   "R1": 69.01,
+   "R1nc": 72.72,
+   "cost": 3.71
+  },
+  "EEGNet-GAP|0": {
+   "R1": 68.53,
+   "R1nc": 69.96,
+   "cost": 1.43
+  },
+  "CSOANet-v2|0.5": {
+   "R1": 69.34,
+   "R1nc": 69.56,
+   "cost": 0.22
+  },
+  "CSOANet-v2-flat|0.5": {
+   "R1": 69.78,
+   "R1nc": 72.69,
+   "cost": 2.92
+  },
+  "EEGNet|0.5": {
+   "R1": 69.53,
+   "R1nc": 72.18,
+   "cost": 2.65
+  },
+  "EEGNet-GAP|0.5": {
+   "R1": 70.16,
+   "R1nc": 71.37,
+   "cost": 1.21
+  },
+  "CSOANet-v2|1": {
+   "R1": 67.12,
+   "R1nc": 66.88,
+   "cost": -0.24
+  },
+  "CSOANet-v2-flat|1": {
+   "R1": 67.68,
+   "R1nc": 68.7,
+   "cost": 1.02
+  },
+  "EEGNet|1": {
+   "R1": 68.77,
+   "R1nc": 69.6,
+   "cost": 0.83
+  },
+  "EEGNet-GAP|1": {
+   "R1": 68.0,
+   "R1nc": 68.28,
+   "cost": 0.28
+  }
+ },
+ "window_Lee2019_MI_means": {
+  "CSOANet-v2|0": {
+   "R1": 69.45,
+   "R1nc": 71.55,
+   "cost": 2.1
+  },
+  "CSOANet-v2-flat|0": {
+   "R1": 73.21,
+   "R1nc": 78.55,
+   "cost": 5.34
+  },
+  "EEGNet|0": {
+   "R1": 72.16,
+   "R1nc": 80.08,
+   "cost": 7.92
+  },
+  "EEGNet-GAP|0": {
+   "R1": 70.31,
+   "R1nc": 72.67,
+   "cost": 2.36
+  },
+  "CSOANet-v2|0.5": {
+   "R1": 69.14,
+   "R1nc": 69.83,
+   "cost": 0.69
+  },
+  "CSOANet-v2-flat|0.5": {
+   "R1": 70.0,
+   "R1nc": 70.94,
+   "cost": 0.94
+  },
+  "EEGNet|0.5": {
+   "R1": 71.5,
+   "R1nc": 73.78,
+   "cost": 2.28
+  },
+  "EEGNet-GAP|0.5": {
+   "R1": 70.21,
+   "R1nc": 70.74,
+   "cost": 0.53
+  },
+  "CSOANet-v2|1": {
+   "R1": 66.77,
+   "R1nc": 66.96,
+   "cost": 0.19
+  },
+  "CSOANet-v2-flat|1": {
+   "R1": 66.18,
+   "R1nc": 67.63,
+   "cost": 1.45
+  },
+  "EEGNet|1": {
+   "R1": 69.03,
+   "R1nc": 68.54,
+   "cost": -0.48
+  },
+  "EEGNet-GAP|1": {
+   "R1": 67.91,
+   "R1nc": 68.5,
+   "cost": 0.59
+  }
+ },
+ "window_dreyer": {
+  "tmin 0": {
+   "pct": {
+    "n_subjects": 86,
+    "acc R1nc | EEGNet": 85.61,
+    "acc R1 | EEGNet": 70.38,
+    "cost | EEGNet": {
+     "mean": 15.23,
+     "lo": 13.35,
+     "hi": 17.19,
+     "p": 0.0,
+     "se_cluster": 0.851,
+     "se_subject": 1.292,
+     "subject_se_t": [
+      12.31,
+      18.15
+     ]
+    },
+    "acc R1nc | CSOANet-v2": 72.22,
+    "acc R1 | CSOANet-v2": 67.85,
+    "cost | CSOANet-v2": {
+     "mean": 4.37,
+     "lo": 2.12,
+     "hi": 6.52,
+     "p": 0.0022,
+     "se_cluster": 0.967,
+     "se_subject": 0.718
+    },
+    "acc R1nc | EEGNet-GAP": 74.02,
+    "acc R1 | EEGNet-GAP": 68.03,
+    "cost | EEGNet-GAP": {
+     "mean": 6.0,
+     "lo": 4.39,
+     "hi": 7.6,
+     "p": 0.0003,
+     "se_cluster": 0.703,
+     "se_subject": 0.76,
+     "subject_se_t": [
+      4.28,
+      7.71
+     ]
+    },
+    "acc R1nc | CSOANet-v2-flat": 85.23,
+    "acc R1 | CSOANet-v2-flat": 71.1,
+    "cost | CSOANet-v2-flat": {
+     "mean": 14.13,
+     "lo": 12.43,
+     "hi": 15.84,
+     "p": 0.0,
+     "se_cluster": 0.753,
+     "se_subject": 1.172,
+     "subject_se_t": [
+      11.48,
+      16.78
+     ]
+    },
+    "gap effect: EEGNet - CSOANet-v2": {
+     "mean": 10.86,
+     "lo": 7.53,
+     "hi": 14.65,
+     "p": 0.0003,
+     "se_cluster": 1.61,
+     "se_subject": 1.269
+    },
+    "swap: EEGNet-GAP - EEGNet": {
+     "mean": -9.24,
+     "lo": -12.01,
+     "hi": -6.78,
+     "p": 0.0002,
+     "se_cluster": 1.198,
+     "se_subject": 1.12
+    },
+    "swap: CSOANet-v2-flat - CSOANet-v2": {
+     "mean": 9.76,
+     "lo": 6.24,
+     "hi": 13.39,
+     "p": 0.0006,
+     "se_cluster": 1.585,
+     "se_subject": 1.211
+    },
+    "same head (GAP): EEGNet-GAP - CSOANet-v2": {
+     "mean": 1.63,
+     "lo": -0.66,
+     "hi": 3.83,
+     "p": 0.1361,
+     "se_cluster": 0.986,
+     "se_subject": 0.659
+    },
+    "same head (flat): EEGNet - CSOANet-v2-flat": {
+     "mean": 1.1,
+     "lo": -0.08,
+     "hi": 2.35,
+     "p": 0.0621,
+     "se_cluster": 0.548,
+     "se_subject": 0.695,
+     "subject_se_t": [
+      -0.47,
+      2.67
+     ]
+    },
+    "lead EEGNet - CSOANet-v2 | R1nc": {
+     "mean": 13.4,
+     "lo": 10.67,
+     "hi": 16.39,
+     "p": 0.0003,
+     "se_cluster": 1.299,
+     "se_subject": 1.197
+    }
+   },
+   "logit": {
+    "n_subjects": 86,
+    "acc R1nc | EEGNet": 2.03,
+    "acc R1 | EEGNet": 0.96,
+    "cost | EEGNet": {
+     "mean": 1.07,
+     "lo": 0.97,
+     "hi": 1.16,
+     "p": 0.0001,
+     "se_cluster": 0.041,
+     "se_subject": 0.091,
+     "subject_se_t": [
+      0.86,
+      1.27
+     ]
+    },
+    "acc R1nc | CSOANet-v2": 1.07,
+    "acc R1 | CSOANet-v2": 0.86,
+    "cost | CSOANet-v2": {
+     "mean": 0.21,
+     "lo": 0.09,
+     "hi": 0.33,
+     "p": 0.0036,
+     "se_cluster": 0.053,
+     "se_subject": 0.037
+    },
+    "acc R1nc | EEGNet-GAP": 1.18,
+    "acc R1 | EEGNet-GAP": 0.87,
+    "cost | EEGNet-GAP": {
+     "mean": 0.31,
+     "lo": 0.21,
+     "hi": 0.41,
+     "p": 0.0002,
+     "se_cluster": 0.043,
+     "se_subject": 0.038
+    },
+    "acc R1nc | CSOANet-v2-flat": 2.03,
+    "acc R1 | CSOANet-v2-flat": 1.0,
+    "cost | CSOANet-v2-flat": {
+     "mean": 1.04,
+     "lo": 0.99,
+     "hi": 1.09,
+     "p": 0.0,
+     "se_cluster": 0.022,
+     "se_subject": 0.091,
+     "subject_se_t": [
+      0.83,
+      1.24
+     ]
+    },
+    "gap effect: EEGNet - CSOANet-v2": {
+     "mean": 0.86,
+     "lo": 0.73,
+     "hi": 1.02,
+     "p": 0.0003,
+     "se_cluster": 0.066,
+     "se_subject": 0.085,
+     "subject_se_t": [
+      0.67,
+      1.05
+     ]
+    },
+    "swap: EEGNet-GAP - EEGNet": {
+     "mean": -0.76,
+     "lo": -0.91,
+     "hi": -0.61,
+     "p": 0.0001,
+     "se_cluster": 0.064,
+     "se_subject": 0.082,
+     "subject_se_t": [
+      -0.95,
+      -0.58
+     ]
+    },
+    "swap: CSOANet-v2-flat - CSOANet-v2": {
+     "mean": 0.83,
+     "lo": 0.7,
+     "hi": 0.97,
+     "p": 0.0002,
+     "se_cluster": 0.058,
+     "se_subject": 0.087,
+     "subject_se_t": [
+      0.63,
+      1.03
+     ]
+    },
+    "same head (GAP): EEGNet-GAP - CSOANet-v2": {
+     "mean": 0.1,
+     "lo": -0.04,
+     "hi": 0.23,
+     "p": 0.1316,
+     "se_cluster": 0.059,
+     "se_subject": 0.038
+    },
+    "same head (flat): EEGNet - CSOANet-v2-flat": {
+     "mean": 0.03,
+     "lo": -0.05,
+     "hi": 0.11,
+     "p": 0.3755,
+     "se_cluster": 0.034,
+     "se_subject": 0.041,
+     "subject_se_t": [
+      -0.06,
+      0.12
+     ]
+    },
+    "lead EEGNet - CSOANet-v2 | R1nc": {
+     "mean": 0.97,
+     "lo": 0.84,
+     "hi": 1.09,
+     "p": 0.0,
+     "se_cluster": 0.057,
+     "se_subject": 0.089,
+     "subject_se_t": [
+      0.76,
+      1.17
+     ]
+    }
+   }
+  },
+  "tmin 0.5": {
+   "pct": {
+    "n_subjects": 86,
+    "acc R1nc | EEGNet": 73.0,
+    "acc R1 | EEGNet": 69.4,
+    "cost | EEGNet": {
+     "mean": 3.6,
+     "lo": 2.11,
+     "hi": 5.05,
+     "p": 0.0011,
+     "se_cluster": 0.655,
+     "se_subject": 0.668,
+     "subject_se_t": [
+      2.09,
+      5.11
+     ]
+    },
+    "acc R1nc | CSOANet-v2": 68.94,
+    "acc R1 | CSOANet-v2": 67.66,
+    "cost | CSOANet-v2": {
+     "mean": 1.28,
+     "lo": 0.29,
+     "hi": 2.35,
+     "p": 0.0118,
+     "se_cluster": 0.469,
+     "se_subject": 0.496,
+     "subject_se_t": [
+      0.16,
+      2.4
+     ]
+    },
+    "gap effect: EEGNet - CSOANet-v2": {
+     "mean": 2.32,
+     "lo": 0.22,
+     "hi": 4.24,
+     "p": 0.0339,
+     "se_cluster": 0.928,
+     "se_subject": 0.779
+    },
+    "lead EEGNet - CSOANet-v2 | R1nc": {
+     "mean": 4.06,
+     "lo": 2.44,
+     "hi": 5.62,
+     "p": 0.0019,
+     "se_cluster": 0.713,
+     "se_subject": 0.739,
+     "subject_se_t": [
+      2.39,
+      5.74
+     ]
+    }
+   },
+   "logit": {
+    "n_subjects": 86,
+    "acc R1nc | EEGNet": 1.1,
+    "acc R1 | EEGNet": 0.94,
+    "cost | EEGNet": {
+     "mean": 0.16,
+     "lo": 0.08,
+     "hi": 0.25,
+     "p": 0.0017,
+     "se_cluster": 0.038,
+     "se_subject": 0.036
+    },
+    "acc R1nc | CSOANet-v2": 0.93,
+    "acc R1 | CSOANet-v2": 0.88,
+    "cost | CSOANet-v2": {
+     "mean": 0.06,
+     "lo": 0.0,
+     "hi": 0.12,
+     "p": 0.0484,
+     "se_cluster": 0.026,
+     "se_subject": 0.027,
+     "subject_se_t": [
+      -0.0,
+      0.12
+     ]
+    },
+    "gap effect: EEGNet - CSOANet-v2": {
+     "mean": 0.11,
+     "lo": -0.0,
+     "hi": 0.21,
+     "p": 0.0551,
+     "se_cluster": 0.048,
+     "se_subject": 0.042
+    },
+    "lead EEGNet - CSOANet-v2 | R1nc": {
+     "mean": 0.17,
+     "lo": 0.06,
+     "hi": 0.27,
+     "p": 0.0073,
+     "se_cluster": 0.045,
+     "se_subject": 0.042
+    }
+   }
+  },
+  "tmin 1": {
+   "pct": {
+    "n_subjects": 86,
+    "acc R1nc | EEGNet": 69.26,
+    "acc R1 | EEGNet": 66.92,
+    "cost | EEGNet": {
+     "mean": 2.33,
+     "lo": 1.26,
+     "hi": 3.49,
+     "p": 0.0006,
+     "se_cluster": 0.49,
+     "se_subject": 0.583,
+     "subject_se_t": [
+      1.01,
+      3.65
+     ]
+    },
+    "acc R1nc | CSOANet-v2": 66.02,
+    "acc R1 | CSOANet-v2": 66.22,
+    "cost | CSOANet-v2": {
+     "mean": -0.2,
+     "lo": -1.84,
+     "hi": 1.34,
+     "p": 0.794,
+     "se_cluster": 0.712,
+     "se_subject": 0.464
+    },
+    "gap effect: EEGNet - CSOANet-v2": {
+     "mean": 2.53,
+     "lo": 1.13,
+     "hi": 3.98,
+     "p": 0.0041,
+     "se_cluster": 0.639,
+     "se_subject": 0.699,
+     "subject_se_t": [
+      0.95,
+      4.12
+     ]
+    },
+    "lead EEGNet - CSOANet-v2 | R1nc": {
+     "mean": 3.24,
+     "lo": 1.79,
+     "hi": 4.62,
+     "p": 0.0008,
+     "se_cluster": 0.611,
+     "se_subject": 0.583
+    }
+   },
+   "logit": {
+    "n_subjects": 86,
+    "acc R1nc | EEGNet": 0.9,
+    "acc R1 | EEGNet": 0.82,
+    "cost | EEGNet": {
+     "mean": 0.08,
+     "lo": 0.01,
+     "hi": 0.15,
+     "p": 0.0226,
+     "se_cluster": 0.029,
+     "se_subject": 0.033,
+     "subject_se_t": [
+      0.01,
+      0.16
+     ]
+    },
+    "acc R1nc | CSOANet-v2": 0.77,
+    "acc R1 | CSOANet-v2": 0.79,
+    "cost | CSOANet-v2": {
+     "mean": -0.02,
+     "lo": -0.11,
+     "hi": 0.07,
+     "p": 0.7094,
+     "se_cluster": 0.041,
+     "se_subject": 0.027
+    },
+    "gap effect: EEGNet - CSOANet-v2": {
+     "mean": 0.1,
+     "lo": 0.0,
+     "hi": 0.19,
+     "p": 0.0431,
+     "se_cluster": 0.041,
+     "se_subject": 0.039
+    },
+    "lead EEGNet - CSOANet-v2 | R1nc": {
+     "mean": 0.13,
+     "lo": 0.05,
+     "hi": 0.22,
+     "p": 0.0097,
+     "se_cluster": 0.038,
+     "se_subject": 0.033
+    }
+   }
+  },
+  "change with window start": {
+   "cost at 0.5 s minus cost at 0 | EEGNet": {
+    "mean": -11.63,
+    "lo": -13.2,
+    "hi": -9.94,
+    "p": 0.0001,
+    "se_cluster": 0.751,
+    "se_subject": 1.103,
+    "subject_se_t": [
+     -14.13,
+     -9.13
+    ]
+   },
+   "R1nc accuracy at 0.5 s minus at 0 | EEGNet": {
+    "mean": -12.61,
+    "lo": -14.25,
+    "hi": -10.97,
+    "p": 0.0001,
+    "se_cluster": 0.707,
+    "se_subject": 1.116,
+    "subject_se_t": [
+     -15.14,
+     -10.09
+    ]
+   },
+   "cost at 1 s minus cost at 0 | EEGNet": {
+    "mean": -12.9,
+    "lo": -14.78,
+    "hi": -10.94,
+    "p": 0.0,
+    "se_cluster": 0.858,
+    "se_subject": 1.1,
+    "subject_se_t": [
+     -15.38,
+     -10.41
+    ]
+   },
+   "R1nc accuracy at 1 s minus at 0 | EEGNet": {
+    "mean": -16.35,
+    "lo": -18.41,
+    "hi": -14.38,
+    "p": 0.0,
+    "se_cluster": 0.877,
+    "se_subject": 1.335,
+    "subject_se_t": [
+     -19.38,
+     -13.33
+    ]
+   },
+   "cost at 0.5 s minus cost at 0 | CSOANet-v2": {
+    "mean": -3.09,
+    "lo": -5.53,
+    "hi": -0.71,
+    "p": 0.0184,
+    "se_cluster": 1.045,
+    "se_subject": 0.755
+   },
+   "R1nc accuracy at 0.5 s minus at 0 | CSOANet-v2": {
+    "mean": -3.28,
+    "lo": -5.31,
+    "hi": -1.31,
+    "p": 0.0072,
+    "se_cluster": 0.85,
+    "se_subject": 0.743
+   },
+   "cost at 1 s minus cost at 0 | CSOANet-v2": {
+    "mean": -4.57,
+    "lo": -7.55,
+    "hi": -1.51,
+    "p": 0.0095,
+    "se_cluster": 1.351,
+    "se_subject": 0.897
+   },
+   "R1nc accuracy at 1 s minus at 0 | CSOANet-v2": {
+    "mean": -6.2,
+    "lo": -8.67,
+    "hi": -3.74,
+    "p": 0.0009,
+    "se_cluster": 1.106,
+    "se_subject": 0.865
+   }
+  }
+ },
+ "fp32_R1_Lee": {
+  "EEGNet R1": {
+   "amp": 72.16,
+   "fp32": 72.62,
+   "diff": {
+    "mean": 0.46,
+    "t4": [
+     -0.86,
+     1.81
+    ]
+   }
+  },
+  "EEGNet R1nc": {
+   "amp": 80.08,
+   "fp32": 79.59,
+   "diff": {
+    "mean": -0.49,
+    "t4": [
+     -1.23,
+     0.25
+    ]
+   }
+  },
+  "cost EEGNet": {
+   "amp": {
+    "mean": 7.92,
+    "t4": [
+     4.29,
+     11.63
+    ]
+   },
+   "fp32": {
+    "mean": 6.97,
+    "t4": [
+     3.68,
+     10.31
+    ]
+   },
+   "diff": {
+    "mean": -0.95,
+    "t4": [
+     -2.08,
+     0.18
+    ]
+   }
+  },
+  "CSOANet-v2 R1": {
+   "amp": 69.45,
+   "fp32": 70.75,
+   "diff": {
+    "mean": 1.3,
+    "t4": [
+     -0.41,
+     2.97
+    ]
+   }
+  },
+  "CSOANet-v2 R1nc": {
+   "amp": 71.55,
+   "fp32": 72.31,
+   "diff": {
+    "mean": 0.75,
+    "t4": [
+     -0.77,
+     2.27
+    ]
+   }
+  },
+  "cost CSOANet-v2": {
+   "amp": {
+    "mean": 2.1,
+    "t4": [
+     0.01,
+     4.17
+    ]
+   },
+   "fp32": {
+    "mean": 1.56,
+    "t4": [
+     0.32,
+     2.79
+    ]
+   },
+   "diff": {
+    "mean": -0.55,
+    "t4": [
+     -2.58,
+     1.51
+    ]
+   }
+  },
+  "gap effect": {
+   "amp": {
+    "mean": 5.82,
+    "t4": [
+     1.02,
+     10.76
+    ]
+   },
+   "fp32": {
+    "mean": 5.42,
+    "t4": [
+     1.62,
+     9.27
+    ]
+   },
+   "diff": {
+    "mean": -0.4,
+    "t4": [
+     -3.43,
+     2.58
+    ]
+   }
+  }
+ },
+ "eog_dreyer": {
+  "EEG | 0-0.5 s": {
+   "bacc": 63.13,
+   "lo": 60.88,
+   "hi": 65.28,
+   "p": 0.0004
+  },
+  "EEG | 0.5-1 s": {
+   "bacc": 58.44,
+   "lo": 57.12,
+   "hi": 59.72,
+   "p": 0.0
+  },
+  "EEG | 1-1.5 s": {
+   "bacc": 58.08,
+   "lo": 56.56,
+   "hi": 59.61,
+   "p": 0.0006
+  },
+  "EEG | 1.5-2 s": {
+   "bacc": 58.31,
+   "lo": 56.57,
+   "hi": 60.25,
+   "p": 0.0007
+  },
+  "EEG | 2-2.5 s": {
+   "bacc": 56.78,
+   "lo": 55.41,
+   "hi": 58.63,
+   "p": 0.0005
+  },
+  "EEG | 2.5-3 s": {
+   "bacc": 55.48,
+   "lo": 53.73,
+   "hi": 57.33,
+   "p": 0.0007
+  },
+  "EEG | 3-3.5 s": {
+   "bacc": 56.47,
+   "lo": 54.65,
+   "hi": 58.29,
+   "p": 0.0001
+  },
+  "EEG | 3.5-4 s": {
+   "bacc": 55.81,
+   "lo": 53.93,
+   "hi": 57.82,
+   "p": 0.0005
+  },
+  "EEG | 4-4.5 s": {
+   "bacc": 55.72,
+   "lo": 54.2,
+   "hi": 57.58,
+   "p": 0.0009
+  },
+  "EEG | 4.5-5 s": {
+   "bacc": 55.99,
+   "lo": 54.28,
+   "hi": 57.75,
+   "p": 0.0003
+  },
+  "EEG | whole window": {
+   "bacc": 68.14,
+   "lo": 66.0,
+   "hi": 70.48,
+   "p": 0.0
+  },
+  "EEG | from 0.5 s": {
+   "bacc": 63.37,
+   "lo": 61.46,
+   "hi": 65.71,
+   "p": 0.0006
+  },
+  "EEG | from 1 s": {
+   "bacc": 62.32,
+   "lo": 60.35,
+   "hi": 64.72,
+   "p": 0.0009
+  },
+  "EOG | 0-0.5 s": {
+   "bacc": 52.63,
+   "lo": 48.87,
+   "hi": 56.05,
+   "p": 0.1299
+  },
+  "EOG | 0.5-1 s": {
+   "bacc": 51.14,
+   "lo": 49.97,
+   "hi": 52.31,
+   "p": 0.0556
+  },
+  "EOG | 1-1.5 s": {
+   "bacc": 50.5,
+   "lo": 50.09,
+   "hi": 50.91,
+   "p": 0.011
+  },
+  "EOG | 1.5-2 s": {
+   "bacc": 50.76,
+   "lo": 49.94,
+   "hi": 51.58,
+   "p": 0.0623
+  },
+  "EOG | 2-2.5 s": {
+   "bacc": 50.02,
+   "lo": 49.29,
+   "hi": 50.7,
+   "p": 0.9399
+  },
+  "EOG | 2.5-3 s": {
+   "bacc": 50.15,
+   "lo": 48.85,
+   "hi": 51.43,
+   "p": 0.7873
+  },
+  "EOG | 3-3.5 s": {
+   "bacc": 51.18,
+   "lo": 50.5,
+   "hi": 51.83,
+   "p": 0.0053
+  },
+  "EOG | 3.5-4 s": {
+   "bacc": 50.17,
+   "lo": 49.37,
+   "hi": 50.95,
+   "p": 0.6498
+  },
+  "EOG | 4-4.5 s": {
+   "bacc": 50.7,
+   "lo": 49.73,
+   "hi": 51.61,
+   "p": 0.129
+  },
+  "EOG | 4.5-5 s": {
+   "bacc": 50.84,
+   "lo": 49.53,
+   "hi": 52.11,
+   "p": 0.1724
+  },
+  "EOG | whole window": {
+   "bacc": 52.26,
+   "lo": 50.3,
+   "hi": 54.17,
+   "p": 0.0292
+  },
+  "EOG | from 0.5 s": {
+   "bacc": 51.29,
+   "lo": 50.01,
+   "hi": 52.59,
+   "p": 0.0477
+  },
+  "EOG | from 1 s": {
+   "bacc": 51.05,
+   "lo": 50.18,
+   "hi": 51.87,
+   "p": 0.0076
+  },
+  "EMG | 0-0.5 s": {
+   "bacc": 49.15,
+   "lo": 48.34,
+   "hi": 49.97,
+   "p": 0.0447
+  },
+  "EMG | 0.5-1 s": {
+   "bacc": 50.22,
+   "lo": 49.51,
+   "hi": 50.92,
+   "p": 0.5121
+  },
+  "EMG | 1-1.5 s": {
+   "bacc": 49.56,
+   "lo": 48.69,
+   "hi": 50.38,
+   "p": 0.2872
+  },
+  "EMG | 1.5-2 s": {
+   "bacc": 50.59,
+   "lo": 50.14,
+   "hi": 51.03,
+   "p": 0.0172
+  },
+  "EMG | 2-2.5 s": {
+   "bacc": 49.71,
+   "lo": 49.09,
+   "hi": 50.3,
+   "p": 0.3271
+  },
+  "EMG | 2.5-3 s": {
+   "bacc": 50.88,
+   "lo": 50.4,
+   "hi": 51.33,
+   "p": 0.0055
+  },
+  "EMG | 3-3.5 s": {
+   "bacc": 49.74,
+   "lo": 48.75,
+   "hi": 50.72,
+   "p": 0.561
+  },
+  "EMG | 3.5-4 s": {
+   "bacc": 50.85,
+   "lo": 50.2,
+   "hi": 51.53,
+   "p": 0.0154
+  },
+  "EMG | 4-4.5 s": {
+   "bacc": 50.32,
+   "lo": 49.4,
+   "hi": 51.0,
+   "p": 0.4783
+  },
+  "EMG | 4.5-5 s": {
+   "bacc": 50.82,
+   "lo": 50.19,
+   "hi": 51.46,
+   "p": 0.0182
+  },
+  "EMG | whole window": {
+   "bacc": 49.86,
+   "lo": 48.97,
+   "hi": 50.7,
+   "p": 0.7078
+  },
+  "EMG | from 0.5 s": {
+   "bacc": 50.11,
+   "lo": 49.45,
+   "hi": 50.75,
+   "p": 0.7261
+  },
+  "EMG | from 1 s": {
+   "bacc": 50.29,
+   "lo": 49.78,
+   "hi": 50.78,
+   "p": 0.2371
+  }
+ }
+}
